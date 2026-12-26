@@ -20,7 +20,11 @@ internal sealed class NovelLensForm : Form
 {
     private readonly WebView2 web = new() { Dock = DockStyle.Fill };
     private readonly SpeechReader speech = new();
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(25) };
+    // 允许翻译站点压缩返回的网页和词典数据，减少慢网下下载中断的概率。
+    private static readonly HttpClient Http = new(new HttpClientHandler
+    {
+        AutomaticDecompression = System.Net.DecompressionMethods.All
+    }) { Timeout = TimeSpan.FromSeconds(20) };
     private static readonly HashSet<string> AllowedHosts = new(StringComparer.OrdinalIgnoreCase) { "jisho.org", "translate.googleapis.com", "translate.google.com", "www.bing.com", "cn.bing.com", "api.mymemory.translated.net", "lingva.ml", "fanyi-api.baidu.com", "api-free.deepl.com", "api.deepl.com", "api.cognitive.microsofttranslator.com" };
 
     public NovelLensForm()
@@ -93,6 +97,8 @@ internal sealed class NovelLensForm : Form
             using HttpResponseMessage response = await Http.SendAsync(request); string bodyText = await response.Content.ReadAsStringAsync();
             Reply(id, response.IsSuccessStatusCode, bodyText, response.IsSuccessStatusCode ? "" : "HTTP " + (int)response.StatusCode);
         }
+        catch (TaskCanceledException) { Reply(id, false, "", "连接超时"); }
+        catch (HttpRequestException) { Reply(id, false, "", "网络连接中断"); }
         catch (Exception ex) { Reply(id, false, "", ex.Message); }
     }
 

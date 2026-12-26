@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>小说伴读</AssemblyName>
     <RootNamespace>NovelLens</RootNamespace>
-    <Version>1.11.0</Version>
+    <Version>2.0.0</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
@@ -17,6 +17,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3650.58" />
     <EmbeddedResource Include="..\shared\index.html" Link="index.html" />
+    <EmbeddedResource Include="..\shared\coast.png" LogicalName="Assets.coast.png" />
+    <EmbeddedResource Include="..\shared\reader.js" LogicalName="Assets.reader.js" />
+    <EmbeddedResource Include="..\shared\notebook.css" LogicalName="Assets.notebook.css" />
+    <EmbeddedResource Include="..\shared\vendor\*" LogicalName="Assets.vendor/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\shared\vendor\cmaps\*" LogicalName="Assets.vendor/cmaps/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\shared\enhancements.js" LogicalName="Assets.enhancements.js" />
     <EmbeddedResource Include="..\shared\enhancements.css" LogicalName="Assets.enhancements.css" />
     <EmbeddedResource Include="..\shared\NotoSansJP-VF.ttf" LogicalName="Assets.NotoSansJP-VF.ttf" />
